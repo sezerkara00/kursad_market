@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Taze Çiftlik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-transition { transition: all 0.3s ease; }
+        .card-hover { transition: transform 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Admin Panel Layout -->
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="bg-gray-900 text-white w-64 min-h-screen sidebar-transition">
+            <div class="p-4">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-sky-500 rounded-lg flex items-center justify-center">
+                        <span class="text-xl font-bold">🥛</span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold">Taze Çiftlik</h1>
+                        <p class="text-sm text-gray-400">Admin Panel</p>
+                    </div>
+                </div>
+
+                <nav class="space-y-2">
+                    <a href="#dashboard" class="nav-link active flex items-center gap-3 px-3 py-2 rounded-lg bg-sky-600 text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"></path></svg>
+                        Dashboard
+                    </a>
+                    <a href="#products" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5zM8 15v-3a1 1 0 011-1h2a1 1 0 011 1v3H8z" clip-rule="evenodd"></path></svg>
+                        Ürün Yönetimi
+                    </a>
+                    <a href="#orders" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clip-rule="evenodd"></path></svg>
+                        Siparişler
+                    </a>
+                    <a href="#users" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+                        Kullanıcılar
+                    </a>
+                    <a href="#analytics" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path></svg>
+                        Analitik
+                    </a>
+                    <a href="#settings" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path></svg>
+                        Ayarlar
+                    </a>
+                </nav>
+
+                <div class="mt-8 pt-4 border-t border-gray-700">
+                    <div class="px-3 py-2">
+                        <p class="text-sm text-gray-400">Hoş geldin</p>
+                        <p class="font-medium" data-user-name>Admin User</p>
+                    </div>
+                    <button onclick="auth.logout()" class="w-full mt-2 flex items-center gap-3 px-3 py-2 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"></path></svg>
+                        Çıkış
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-auto">
+            <!-- Header -->
+            <header class="bg-white shadow-sm border-b">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div class="flex items-center gap-4">
+                        <button id="sidebar-toggle" class="lg:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path></svg>
+                        </button>
+                        <h2 id="page-title" class="text-2xl font-bold text-gray-900">Dashboard</h2>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <a href="/" class="text-sm text-blue-600 hover:text-blue-800">← Siteye Dön</a>
+                        <div class="relative">
+                            <button class="p-2 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg>
+                            </button>
+                            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="p-6">
+                <!-- Dashboard Content -->
+                <div id="dashboard-content" class="page-content">
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Toplam Satış</p>
+                                    <p class="text-2xl font-bold text-gray-900">₺45,231</p>
+                                    <p class="text-sm text-green-600">+12% bu ay</p>
+                                </div>
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Siparişler</p>
+                                    <p class="text-2xl font-bold text-gray-900">156</p>
+                                    <p class="text-sm text-blue-600">+8% bu hafta</p>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5zM8 15v-3a1 1 0 011-1h2a1 1 0 011 1v3H8z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Ürünler</p>
+                                    <p class="text-2xl font-bold text-gray-900">24</p>
+                                    <p class="text-sm text-yellow-600">3 stok azalıyor</p>
+                                </div>
+                                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm p-6 card-hover">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Kullanıcılar</p>
+                                    <p class="text-2xl font-bold text-gray-900">1,247</p>
+                                    <p class="text-sm text-purple-600">+23 yeni</p>
+                                </div>
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Orders & Quick Actions -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-xl shadow-sm">
+                            <div class="p-6 border-b">
+                                <h3 class="text-lg font-semibold text-gray-900">Son Siparişler</h3>
+                            </div>
+                            <div class="p-0">
+                                <div class="overflow-x-auto">
+                                    <table class="w-full">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Sipariş</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Müşteri</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tutar</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Durum</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-200">
+                                            <tr>
+                                                <td class="px-6 py-4 text-sm font-medium text-gray-900">#1001</td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">Ahmet Yılmaz</td>
+                                                <td class="px-6 py-4 text-sm text-gray-900">₺125</td>
+                                                <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Tamamlandı</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 text-sm font-medium text-gray-900">#1002</td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">Fatma Demir</td>
+                                                <td class="px-6 py-4 text-sm text-gray-900">₺89</td>
+                                                <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded-full">Hazırlanıyor</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 text-sm font-medium text-gray-900">#1003</td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">Mehmet Kaya</td>
+                                                <td class="px-6 py-4 text-sm text-gray-900">₺247</td>
+                                                <td class="px-6 py-4"><span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">Kargoda</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm">
+                            <div class="p-6 border-b">
+                                <h3 class="text-lg font-semibold text-gray-900">Hızlı İşlemler</h3>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <button class="w-full flex items-center gap-3 p-4 border-2 border-dashed border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-colors">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+                                    </div>
+                                    <div class="text-left">
+                                        <p class="font-medium text-gray-900">Yeni Ürün Ekle</p>
+                                        <p class="text-sm text-gray-600">Katalog Yönetimi</p>
+                                    </div>
+                                </button>
+
+                                <button class="w-full flex items-center gap-3 p-4 border-2 border-dashed border-gray-200 rounded-lg hover:border-green-300 hover:bg-green-50 transition-colors">
+                                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clip-rule="evenodd"></path></svg>
+                                    </div>
+                                    <div class="text-left">
+                                        <p class="font-medium text-gray-900">Sipariş Takip</p>
+                                        <p class="text-sm text-gray-600">Sipariş Durumları</p>
+                                    </div>
+                                </button>
+
+                                <button class="w-full flex items-center gap-3 p-4 border-2 border-dashed border-gray-200 rounded-lg hover:border-purple-300 hover:bg-purple-50 transition-colors">
+                                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-purple-600" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path></svg>
+                                    </div>
+                                    <div class="text-left">
+                                        <p class="font-medium text-gray-900">Satış Raporu</p>
+                                        <p class="text-sm text-gray-600">Analitik Görünümü</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Content -->
+                <div id="products-content" class="page-content hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold">Ürün Yönetimi</h3>
+                        <div class="flex gap-3">
+                            <button id="export-products-btn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                                Dışa Aktar
+                            </button>
+                            <button id="add-product-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+                                Yeni Ürün
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <div class="p-4 border-b">
+                            <div class="flex flex-wrap gap-4">
+                                <input id="product-search" type="text" placeholder="Ürün ara..." class="flex-1 min-w-64 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <select id="category-filter" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Tüm Kategoriler</option>
+                                    <option value="Peynir">Peynir</option>
+                                    <option value="Süt">Süt</option>
+                                    <option value="Yoğurt">Yoğurt</option>
+                                    <option value="Tereyağı">Tereyağı</option>
+                                </select>
+                                <select id="status-filter" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Tüm Durumlar</option>
+                                    <option value="active">Aktif</option>
+                                    <option value="inactive">Pasif</option>
+                                </select>
+                                <button id="bulk-delete-btn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                    Seçilileri Sil
+                                </button>
+                            </div>
+                        </div>
+                        <div id="products-table">
+                            <!-- Ürün tablosu buraya gelecek -->
+                            <p class="p-8 text-center text-gray-500">Ürünler yükleniyor...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Content -->
+                <div id="orders-content" class="page-content hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold">Sipariş Yönetimi</h3>
+                        <div class="flex gap-3">
+                            <button id="export-orders-btn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                                Dışa Aktar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sipariş İstatistikleri -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Toplam Sipariş</p>
+                                    <p class="text-2xl font-bold text-gray-900">156</p>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5zM8 15v-3a1 1 0 011-1h2a1 1 0 011 1v3H8z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Bekleyen</p>
+                                    <p class="text-2xl font-bold text-yellow-600">23</p>
+                                </div>
+                                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Hazırlanan</p>
+                                    <p class="text-2xl font-bold text-blue-600">45</p>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Tamamlanan</p>
+                                    <p class="text-2xl font-bold text-green-600">88</p>
+                                </div>
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <div class="p-4 border-b">
+                            <div class="flex flex-wrap gap-4">
+                                <input id="order-search" type="text" placeholder="Sipariş ara..." class="flex-1 min-w-64 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <select id="order-status-filter" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Tüm Durumlar</option>
+                                    <option value="pending">Bekleyen</option>
+                                    <option value="processing">Hazırlanıyor</option>
+                                    <option value="shipping">Kargoda</option>
+                                    <option value="delivered">Teslim Edildi</option>
+                                    <option value="cancelled">İptal Edildi</option>
+                                </select>
+                                <input type="date" id="order-date-filter" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <button id="bulk-update-status-btn" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                    Toplu Güncelle
+                                </button>
+                            </div>
+                        </div>
+                        <div id="orders-table">
+                            <!-- Sipariş tablosu buraya gelecek -->
+                            <p class="p-8 text-center text-gray-500">Siparişler yükleniyor...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Content -->
+                <div id="users-content" class="page-content hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold">Kullanıcı Yönetimi</h3>
+                        <div class="flex gap-3">
+                            <button id="export-users-btn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                                Dışa Aktar
+                            </button>
+                            <button id="add-user-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+                                Yeni Kullanıcı
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kullanıcı İstatistikleri -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Toplam Kullanıcı</p>
+                                    <p class="text-2xl font-bold text-gray-900">1,247</p>
+                                </div>
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Aktif Kullanıcı</p>
+                                    <p class="text-2xl font-bold text-green-600">1,156</p>
+                                </div>
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Yeni Üyeler</p>
+                                    <p class="text-2xl font-bold text-blue-600">23</p>
+                                </div>
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Adminler</p>
+                                    <p class="text-2xl font-bold text-red-600">5</p>
+                                </div>
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L10 14l-0.257-0.257A6 6 0 1118 8zM10 12a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <div class="p-4 border-b">
+                            <div class="flex flex-wrap gap-4">
+                                <input id="user-search" type="text" placeholder="Kullanıcı ara..." class="flex-1 min-w-64 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <select id="user-role-filter" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Tüm Roller</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="manager">Müdür</option>
+                                    <option value="user">Kullanıcı</option>
+                                </select>
+                                <select id="user-status-filter" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Tüm Durumlar</option>
+                                    <option value="active">Aktif</option>
+                                    <option value="inactive">Pasif</option>
+                                    <option value="banned">Yasaklı</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="users-table">
+                            <!-- Kullanıcı tablosu buraya gelecek -->
+                            <p class="p-8 text-center text-gray-500">Kullanıcılar yükleniyor...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Content -->
+                <div id="analytics-content" class="page-content hidden">
+                    <h3 class="text-xl font-semibold mb-6">Analitik Raporu</h3>
+
+                    <!-- Grafik Kartları -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h4 class="text-lg font-semibold mb-4">Satış Trendi (Son 30 Gün)</h4>
+                            <div class="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+                                <div class="text-center">
+                                    <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path>
+                                    </svg>
+                                    <p class="text-gray-500">Grafik entegrasyonu için Chart.js bekleniyor</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h4 class="text-lg font-semibold mb-4">Ürün Kategorileri</h4>
+                            <div class="h-64 bg-gray-50 rounded-lg flex items-center justify-center">
+                                <div class="text-center">
+                                    <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.73 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v2.197A5.973 5.973 0 0110 16v-2a2 2 0 00-2-2 2 2 0 01-2-2 2 2 0 00-1.668-1.973z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <p class="text-gray-500">Pasta grafik entegrasyonu</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performans Metrikleri -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h4 class="text-lg font-semibold mb-4">En Çok Satan Ürünler</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Ezine Beyaz Peynir</span>
+                                    <span class="text-sm font-medium">156 adet</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Taze Kaşar Peyniri</span>
+                                    <span class="text-sm font-medium">134 adet</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Ev Yapımı Yoğurt</span>
+                                    <span class="text-sm font-medium">98 adet</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Köy Tereyağı</span>
+                                    <span class="text-sm font-medium">67 adet</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h4 class="text-lg font-semibold mb-4">Müşteri Segmentleri</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Yeni Müşteriler</span>
+                                    <span class="text-sm font-medium">%35</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Sadık Müşteriler</span>
+                                    <span class="text-sm font-medium">%45</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-600">Geri Dönen</span>
+                                    <span class="text-sm font-medium">%20</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h4 class="text-lg font-semibold mb-4">Satış Hedefleri</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Aylık Hedef</span>
+                                        <span>₺45,231 / ₺50,000</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Yıllık Hedef</span>
+                                        <span>₺340,000 / ₺500,000</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: 68%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Content -->
+                <div id="settings-content" class="page-content hidden">
+                    <h3 class="text-xl font-semibold mb-6">Sistem Ayarları</h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Genel Ayarlar -->
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h4 class="text-lg font-semibold mb-4">Genel Ayarlar</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Site Adı</label>
+                                    <input type="text" value="Taze Çiftlik" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Site Açıklaması</label>
+                                    <textarea rows="3" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">Doğal ve taze süt ürünleri</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Para Birimi</label>
+                                    <select class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <option value="TRY">Türk Lirası (₺)</option>
+                                        <option value="USD">US Dollar ($)</option>
+                                        <option value="EUR">Euro (€)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email Ayarları -->
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h4 class="text-lg font-semibold mb-4">Email Ayarları</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">SMTP Host</label>
+                                    <input type="text" value="smtp.gmail.com" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">SMTP Port</label>
+                                    <input type="number" value="587" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Adresi</label>
+                                    <input type="email" value="noreply@tazeciftlik.com" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Güvenlik Ayarları -->
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h4 class="text-lg font-semibold mb-4">Güvenlik Ayarları</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium">İki Faktörlü Doğrulama</p>
+                                        <p class="text-sm text-gray-500">Admin hesapları için zorunlu</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium">Oturum Zaman Aşımı</p>
+                                        <p class="text-sm text-gray-500">30 dakika sonra otomatik çıkış</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium">API Rate Limiting</p>
+                                        <p class="text-sm text-gray-500">DDoS koruması</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bildirim Ayarları -->
+                        <div class="bg-white rounded-xl shadow-sm p-6">
+                            <h4 class="text-lg font-semibold mb-4">Bildirim Ayarları</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium">Yeni Sipariş Bildirimi</p>
+                                        <p class="text-sm text-gray-500">Email ile bildirim al</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="font-medium">Stok Azalması</p>
+                                        <p class="text-sm text-gray-500">10 adet altında uyar</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex justify-end">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">
+                            Ayarları Kaydet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Admin Panel JavaScript
+        class AdminPanel {
+            constructor() {
+                this.currentPage = 'dashboard';
+                this.init();
+            }
+
+            init() {
+                // Admin yetkisi kontrolü
+                if (!requireAdmin()) return;
+
+                this.setupNavigation();
+                this.setupSidebar();
+                this.loadDashboardData();
+                this.setupProductManagement();
+            }
+
+            setupNavigation() {
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = link.getAttribute('href').substring(1);
+                        this.showPage(page);
+                    });
+                });
+            }
+
+            setupSidebar() {
+                const toggleBtn = document.getElementById('sidebar-toggle');
+                const sidebar = document.getElementById('sidebar');
+                
+                toggleBtn?.addEventListener('click', () => {
+                    sidebar.classList.toggle('-translate-x-full');
+                });
+            }
+
+            showPage(pageId) {
+                // Aktif nav link güncelle
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active', 'bg-sky-600', 'text-white');
+                    link.classList.add('text-gray-300');
+                });
+                
+                const activeLink = document.querySelector(`[href="#${pageId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active', 'bg-sky-600', 'text-white');
+                    activeLink.classList.remove('text-gray-300');
+                }
+
+                // Sayfa içeriğini güncelle
+                document.querySelectorAll('.page-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                const pageContent = document.getElementById(`${pageId}-content`);
+                if (pageContent) {
+                    pageContent.classList.remove('hidden');
+                }
+
+                // Sayfa başlığını güncelle
+                const titles = {
+                    dashboard: 'Dashboard',
+                    products: 'Ürün Yönetimi',
+                    orders: 'Sipariş Yönetimi',
+                    users: 'Kullanıcı Yönetimi',
+                    analytics: 'Analitik Raporu',
+                    settings: 'Sistem Ayarları'
+                };
+                
+                document.getElementById('page-title').textContent = titles[pageId] || 'Admin Panel';
+                this.currentPage = pageId;
+
+                // Sayfa verilerini yükle
+                this.loadPageData(pageId);
+            }
+
+            async loadPageData(pageId) {
+                switch (pageId) {
+                    case 'products':
+                        await this.loadProductsData();
+                        break;
+                    case 'orders':
+                        await this.loadOrdersData();
+                        break;
+                    case 'users':
+                        await this.loadUsersData();
+                        break;
+                    case 'analytics':
+                        await this.loadAnalyticsData();
+                        break;
+                }
+            }
+
+            async loadDashboardData() {
+                // Dashboard verilerini yükle (şimdilik mock data)
+                console.log('Dashboard data loaded');
+            }
+
+            async loadProductsData() {
+                const productsTable = document.getElementById('products-table');
+                
+                // Mock product data (gerçek API bağlantısı için hazır)
+                this.products = [
+                    { id: 1, name: 'Ezine Beyaz Peynir', price: 250, stock: 45, category: 'Peynir', status: 'active', image: 'https://placehold.co/100x100/e0f2fe/1e293b?text=BP' },
+                    { id: 2, name: 'Taze Kaşar Peyniri', price: 280, stock: 23, category: 'Peynir', status: 'active', image: 'https://placehold.co/100x100/fef9c3/1e293b?text=KP' },
+                    { id: 3, name: 'Günlük Çiftlik Sütü', price: 45, stock: 0, category: 'Süt', status: 'inactive', image: 'https://placehold.co/100x100/f0f9ff/1e293b?text=S' },
+                    { id: 4, name: 'Ev Yapımı Yoğurt', price: 120, stock: 67, category: 'Yoğurt', status: 'active', image: 'https://placehold.co/100x100/f1f5f9/1e293b?text=Y' },
+                    { id: 5, name: 'Köy Tereyağı', price: 350, stock: 15, category: 'Tereyağı', status: 'active', image: 'https://placehold.co/100x100/fef08a/1e293b?text=T' },
+                    { id: 6, name: 'Lor Peyniri', price: 90, stock: 8, category: 'Peynir', status: 'active', image: 'https://placehold.co/100x100/e2e8f0/1e293b?text=LP' },
+                    { id: 7, name: 'Krem Peynir', price: 75, stock: 34, category: 'Peynir', status: 'active', image: 'https://placehold.co/100x100/e7e5e4/1e293b?text=KrP' },
+                    { id: 8, name: 'Organik Kefir', price: 60, stock: 0, category: 'Süt', status: 'inactive', image: 'https://placehold.co/100x100/dbeafe/1e293b?text=K' }
+                ];
+
+                this.renderProductsTable(this.products);
+                this.setupProductFilters();
+            }
+
+            renderProductsTable(products) {
+                const productsTable = document.getElementById('products-table');
+                
+                let tableHTML = `
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left">
+                                    <input type="checkbox" id="select-all-products" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ürün</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kategori</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fiyat</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Stok</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Durum</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                `;
+
+                products.forEach(product => {
+                    const statusBadge = product.status === 'active' 
+                        ? '<span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">Aktif</span>'
+                        : '<span class="px-2 py-1 text-xs bg-red-100 text-red-800 rounded-full">Pasif</span>';
+                    
+                    const stockStatus = product.stock > 10 
+                        ? `<span class="text-green-600 font-medium">${product.stock} adet</span>`
+                        : product.stock > 0 
+                        ? `<span class="text-yellow-600 font-medium">${product.stock} adet</span>`
+                        : `<span class="text-red-600 font-medium">Tükendi</span>`;
+
+                    tableHTML += `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4">
+                                <input type="checkbox" class="product-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" value="${product.id}">
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <img src="${product.image}" alt="${product.name}" class="w-10 h-10 rounded-lg object-cover">
+                                    <div>
+                                        <div class="text-sm font-medium text-gray-900">${product.name}</div>
+                                        <div class="text-sm text-gray-500">ID: #${product.id}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">${product.category}</td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">₺${product.price}</td>
+                            <td class="px-6 py-4 text-sm">${stockStatus}</td>
+                            <td class="px-6 py-4">${statusBadge}</td>
+                            <td class="px-6 py-4 text-sm">
+                                <div class="flex gap-2">
+                                    <button onclick="adminPanel.editProduct(${product.id})" class="text-blue-600 hover:text-blue-800 font-medium">Düzenle</button>
+                                    <button onclick="adminPanel.deleteProduct(${product.id})" class="text-red-600 hover:text-red-800 font-medium">Sil</button>
+                                    <button onclick="adminPanel.duplicateProduct(${product.id})" class="text-green-600 hover:text-green-800 font-medium">Kopyala</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += '</tbody></table>';
+                productsTable.innerHTML = tableHTML;
+
+                // Checkbox event listeners
+                this.setupProductCheckboxes();
+            }
+
+            setupProductFilters() {
+                const searchInput = document.getElementById('product-search');
+                const categoryFilter = document.getElementById('category-filter');
+                const statusFilter = document.getElementById('status-filter');
+
+                const filterProducts = () => {
+                    const searchTerm = searchInput.value.toLowerCase();
+                    const categoryFilter_value = categoryFilter.value;
+                    const statusFilter_value = statusFilter.value;
+
+                    const filteredProducts = this.products.filter(product => {
+                        const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+                        const matchesCategory = !categoryFilter_value || product.category === categoryFilter_value;
+                        const matchesStatus = !statusFilter_value || product.status === statusFilter_value;
+                        
+                        return matchesSearch && matchesCategory && matchesStatus;
+                    });
+
+                    this.renderProductsTable(filteredProducts);
+                };
+
+                searchInput.addEventListener('input', filterProducts);
+                categoryFilter.addEventListener('change', filterProducts);
+                statusFilter.addEventListener('change', filterProducts);
+            }
+
+            setupProductCheckboxes() {
+                const selectAllCheckbox = document.getElementById('select-all-products');
+                const productCheckboxes = document.querySelectorAll('.product-checkbox');
+                const bulkDeleteBtn = document.getElementById('bulk-delete-btn');
+
+                // Select all functionality
+                selectAllCheckbox?.addEventListener('change', (e) => {
+                    productCheckboxes.forEach(checkbox => {
+                        checkbox.checked = e.target.checked;
+                    });
+                    this.updateBulkActions();
+                });
+
+                // Individual checkbox functionality
+                productCheckboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', () => {
+                        this.updateBulkActions();
+                    });
+                });
+
+                // Bulk delete
+                bulkDeleteBtn?.addEventListener('click', () => {
+                    this.bulkDeleteProducts();
+                });
+            }
+
+            updateBulkActions() {
+                const selectedCheckboxes = document.querySelectorAll('.product-checkbox:checked');
+                const bulkDeleteBtn = document.getElementById('bulk-delete-btn');
+                
+                if (selectedCheckboxes.length > 0) {
+                    bulkDeleteBtn.disabled = false;
+                    bulkDeleteBtn.textContent = `Seçilileri Sil (${selectedCheckboxes.length})`;
+                } else {
+                    bulkDeleteBtn.disabled = true;
+                    bulkDeleteBtn.textContent = 'Seçilileri Sil';
+                }
+            }
+
+            editProduct(productId) {
+                const product = this.products.find(p => p.id === productId);
+                if (product) {
+                    this.showProductModal(product);
+                }
+            }
+
+            deleteProduct(productId) {
+                if (confirm('Bu ürünü silmek istediğinizden emin misiniz?')) {
+                    this.products = this.products.filter(p => p.id !== productId);
+                    this.renderProductsTable(this.products);
+                    this.showNotification('Ürün başarıyla silindi!', 'success');
+                }
+            }
+
+            duplicateProduct(productId) {
+                const product = this.products.find(p => p.id === productId);
+                if (product) {
+                    const newProduct = {
+                        ...product,
+                        id: Math.max(...this.products.map(p => p.id)) + 1,
+                        name: product.name + ' (Kopya)'
+                    };
+                    this.products.push(newProduct);
+                    this.renderProductsTable(this.products);
+                    this.showNotification('Ürün başarıyla kopyalandı!', 'success');
+                }
+            }
+
+            bulkDeleteProducts() {
+                const selectedCheckboxes = document.querySelectorAll('.product-checkbox:checked');
+                const selectedIds = Array.from(selectedCheckboxes).map(cb => parseInt(cb.value));
+                
+                if (selectedIds.length === 0) return;
+                
+                if (confirm(`${selectedIds.length} ürünü silmek istediğinizden emin misiniz?`)) {
+                    this.products = this.products.filter(p => !selectedIds.includes(p.id));
+                    this.renderProductsTable(this.products);
+                    this.showNotification(`${selectedIds.length} ürün başarıyla silindi!`, 'success');
+                }
+            }
+
+            showProductModal(product = null) {
+                // Ürün modal'ını göster (şimdilik alert)
+                if (product) {
+                    alert(`Ürün düzenleme: ${product.name}\n(Modal geliştiriliyor...)`);
+                } else {
+                    alert('Yeni ürün ekleme\n(Modal geliştiriliyor...)');
+                }
+            }
+
+            async loadOrdersData() {
+                const ordersTable = document.getElementById('orders-table');
+                
+                // Mock orders data
+                this.orders = [
+                    { id: 1001, customer: 'Ahmet Yılmaz', email: 'ahmet@example.com', total: 125, status: 'completed', date: '2025-01-15', items: 3 },
+                    { id: 1002, customer: 'Fatma Demir', email: 'fatma@example.com', total: 89, status: 'processing', date: '2025-01-15', items: 2 },
+                    { id: 1003, customer: 'Mehmet Kaya', email: 'mehmet@example.com', total: 247, status: 'shipping', date: '2025-01-14', items: 5 },
+                    { id: 1004, customer: 'Ayşe Özkan', email: 'ayse@example.com', total: 156, status: 'pending', date: '2025-01-14', items: 4 },
+                    { id: 1005, customer: 'Mustafa Acar', email: 'mustafa@example.com', total: 78, status: 'cancelled', date: '2025-01-13', items: 1 }
+                ];
+
+                this.renderOrdersTable(this.orders);
+                this.setupOrderFilters();
+            }
+
+            renderOrdersTable(orders) {
+                const ordersTable = document.getElementById('orders-table');
+                
+                let tableHTML = `
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left">
+                                    <input type="checkbox" id="select-all-orders" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                                </th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Sipariş</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Müşteri</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tutar</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Durum</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tarih</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                `;
+
+                orders.forEach(order => {
+                    const statusConfig = {
+                        pending: { bg: 'bg-yellow-100', text: 'text-yellow-800', label: 'Bekleyen' },
+                        processing: { bg: 'bg-blue-100', text: 'text-blue-800', label: 'Hazırlanıyor' },
+                        shipping: { bg: 'bg-purple-100', text: 'text-purple-800', label: 'Kargoda' },
+                        delivered: { bg: 'bg-green-100', text: 'text-green-800', label: 'Teslim Edildi' },
+                        completed: { bg: 'bg-green-100', text: 'text-green-800', label: 'Tamamlandı' },
+                        cancelled: { bg: 'bg-red-100', text: 'text-red-800', label: 'İptal Edildi' }
+                    };
+                    
+                    const statusInfo = statusConfig[order.status] || statusConfig.pending;
+
+                    tableHTML += `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4">
+                                <input type="checkbox" class="order-checkbox w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" value="${order.id}">
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm font-medium text-gray-900">#${order.id}</div>
+                                <div class="text-sm text-gray-500">${order.items} ürün</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-sm font-medium text-gray-900">${order.customer}</div>
+                                <div class="text-sm text-gray-500">${order.email}</div>
+                            </td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-900">₺${order.total}</td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 text-xs font-medium ${statusInfo.bg} ${statusInfo.text} rounded-full">
+                                    ${statusInfo.label}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-500">${order.date}</td>
+                            <td class="px-6 py-4 text-sm">
+                                <div class="flex gap-2">
+                                    <button onclick="adminPanel.viewOrder(${order.id})" class="text-blue-600 hover:text-blue-800 font-medium">Görüntüle</button>
+                                    <button onclick="adminPanel.updateOrderStatus(${order.id})" class="text-green-600 hover:text-green-800 font-medium">Güncelle</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += '</tbody></table>';
+                ordersTable.innerHTML = tableHTML;
+            }
+
+            setupOrderFilters() {
+                const searchInput = document.getElementById('order-search');
+                const statusFilter = document.getElementById('order-status-filter');
+                const dateFilter = document.getElementById('order-date-filter');
+
+                const filterOrders = () => {
+                    const searchTerm = searchInput.value.toLowerCase();
+                    const statusFilter_value = statusFilter.value;
+                    const dateFilter_value = dateFilter.value;
+
+                    const filteredOrders = this.orders.filter(order => {
+                        const matchesSearch = order.id.toString().includes(searchTerm) || 
+                                            order.customer.toLowerCase().includes(searchTerm) ||
+                                            order.email.toLowerCase().includes(searchTerm);
+                        const matchesStatus = !statusFilter_value || order.status === statusFilter_value;
+                        const matchesDate = !dateFilter_value || order.date === dateFilter_value;
+                        
+                        return matchesSearch && matchesStatus && matchesDate;
+                    });
+
+                    this.renderOrdersTable(filteredOrders);
+                };
+
+                searchInput?.addEventListener('input', filterOrders);
+                statusFilter?.addEventListener('change', filterOrders);
+                dateFilter?.addEventListener('change', filterOrders);
+            }
+
+            viewOrder(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (order) {
+                    alert(`Sipariş Detayları:\n\nSipariş: #${order.id}\nMüşteri: ${order.customer}\nTutar: ₺${order.total}\nDurum: ${order.status}\n\n(Detay modal geliştiriliyor...)`);
+                }
+            }
+
+            updateOrderStatus(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (order) {
+                    const newStatus = prompt('Yeni durum (pending/processing/shipping/delivered/cancelled):', order.status);
+                    if (newStatus && ['pending', 'processing', 'shipping', 'delivered', 'cancelled'].includes(newStatus)) {
+                        order.status = newStatus;
+                        this.renderOrdersTable(this.orders);
+                        this.showNotification('Sipariş durumu güncellendi!', 'success');
+                    }
+                }
+            }
+
+            async loadUsersData() {
+                // Mock users data
+                this.users = [
+                    { id: 1, name: 'Admin User', email: 'admin@tazeciftlik.com', role: 'admin', status: 'active', joinDate: '2024-01-01', orders: 0 },
+                    { id: 2, name: 'Mağaza Müdürü', email: 'manager@tazeciftlik.com', role: 'manager', status: 'active', joinDate: '2024-02-15', orders: 0 },
+                    { id: 3, name: 'Ahmet Yılmaz', email: 'ahmet@example.com', role: 'user', status: 'active', joinDate: '2024-12-01', orders: 15 },
+                    { id: 4, name: 'Fatma Demir', email: 'fatma@example.com', role: 'user', status: 'active', joinDate: '2024-11-20', orders: 8 },
+                    { id: 5, name: 'Mehmet Kaya', email: 'mehmet@example.com', role: 'user', status: 'inactive', joinDate: '2024-10-05', orders: 3 }
+                ];
+
+                this.renderUsersTable(this.users);
+                this.setupUserFilters();
+            }
+
+            renderUsersTable(users) {
+                const usersTable = document.getElementById('users-table');
+                
+                let tableHTML = `
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kullanıcı</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rol</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Durum</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kayıt Tarihi</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Siparişler</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                `;
+
+                users.forEach(user => {
+                    const roleConfig = {
+                        admin: { bg: 'bg-red-100', text: 'text-red-800', label: 'Admin' },
+                        manager: { bg: 'bg-purple-100', text: 'text-purple-800', label: 'Müdür' },
+                        user: { bg: 'bg-blue-100', text: 'text-blue-800', label: 'Kullanıcı' }
+                    };
+
+                    const statusConfig = {
+                        active: { bg: 'bg-green-100', text: 'text-green-800', label: 'Aktif' },
+                        inactive: { bg: 'bg-gray-100', text: 'text-gray-800', label: 'Pasif' },
+                        banned: { bg: 'bg-red-100', text: 'text-red-800', label: 'Yasaklı' }
+                    };
+                    
+                    const roleInfo = roleConfig[user.role] || roleConfig.user;
+                    const statusInfo = statusConfig[user.status] || statusConfig.active;
+
+                    tableHTML += `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center">
+                                        <span class="text-sm font-medium text-gray-600">${user.name.charAt(0)}</span>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-medium text-gray-900">${user.name}</div>
+                                        <div class="text-sm text-gray-500">${user.email}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 text-xs font-medium ${roleInfo.bg} ${roleInfo.text} rounded-full">
+                                    ${roleInfo.label}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="px-2 py-1 text-xs font-medium ${statusInfo.bg} ${statusInfo.text} rounded-full">
+                                    ${statusInfo.label}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-500">${user.joinDate}</td>
+                            <td class="px-6 py-4 text-sm text-gray-900">${user.orders} sipariş</td>
+                            <td class="px-6 py-4 text-sm">
+                                <div class="flex gap-2">
+                                    <button onclick="adminPanel.editUser(${user.id})" class="text-blue-600 hover:text-blue-800 font-medium">Düzenle</button>
+                                    <button onclick="adminPanel.toggleUserStatus(${user.id})" class="text-yellow-600 hover:text-yellow-800 font-medium">
+                                        ${user.status === 'active' ? 'Pasifleştir' : 'Aktifleştir'}
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += '</tbody></table>';
+                usersTable.innerHTML = tableHTML;
+            }
+
+            setupUserFilters() {
+                const searchInput = document.getElementById('user-search');
+                const roleFilter = document.getElementById('user-role-filter');
+                const statusFilter = document.getElementById('user-status-filter');
+
+                const filterUsers = () => {
+                    const searchTerm = searchInput.value.toLowerCase();
+                    const roleFilter_value = roleFilter.value;
+                    const statusFilter_value = statusFilter.value;
+
+                    const filteredUsers = this.users.filter(user => {
+                        const matchesSearch = user.name.toLowerCase().includes(searchTerm) || 
+                                            user.email.toLowerCase().includes(searchTerm);
+                        const matchesRole = !roleFilter_value || user.role === roleFilter_value;
+                        const matchesStatus = !statusFilter_value || user.status === statusFilter_value;
+                        
+                        return matchesSearch && matchesRole && matchesStatus;
+                    });
+
+                    this.renderUsersTable(filteredUsers);
+                };
+
+                searchInput?.addEventListener('input', filterUsers);
+                roleFilter?.addEventListener('change', filterUsers);
+                statusFilter?.addEventListener('change', filterUsers);
+            }
+
+            editUser(userId) {
+                const user = this.users.find(u => u.id === userId);
+                if (user) {
+                    alert(`Kullanıcı düzenleme: ${user.name}\n(Modal geliştiriliyor...)`);
+                }
+            }
+
+            toggleUserStatus(userId) {
+                const user = this.users.find(u => u.id === userId);
+                if (user) {
+                    user.status = user.status === 'active' ? 'inactive' : 'active';
+                    this.renderUsersTable(this.users);
+                    this.showNotification(`Kullanıcı durumu güncellendi!`, 'success');
+                }
+            }
+
+            showNotification(message, type = 'info') {
+                // Basit notification sistemi
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg text-white ${
+                    type === 'success' ? 'bg-green-500' : 
+                    type === 'error' ? 'bg-red-500' : 'bg-blue-500'
+                }`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+
+            setupProductManagement() {
+                const addProductBtn = document.getElementById('add-product-btn');
+                addProductBtn?.addEventListener('click', () => {
+                    this.showProductForm();
+                });
+            }
+
+            showProductForm() {
+                // Ürün ekleme formunu göster (modal olarak)
+                alert('Ürün ekleme formu açılacak (geliştiriliyor...)');
+            }
+
+            async loadOrdersData() {
+                console.log('Orders data loaded');
+            }
+
+            async loadUsersData() {
+                console.log('Users data loaded');
+            }
+
+            async loadAnalyticsData() {
+                console.log('Analytics data loaded');
+            }
+        }
+
+        // Global admin panel instance
+        let adminPanel;
+
+        // Admin panel başlat
+        document.addEventListener('DOMContentLoaded', () => {
+            adminPanel = new AdminPanel();
+            
+            // Export button handlers
+            document.getElementById('export-products-btn')?.addEventListener('click', () => {
+                adminPanel.exportData('products');
+            });
+            
+            document.getElementById('export-orders-btn')?.addEventListener('click', () => {
+                adminPanel.exportData('orders');
+            });
+            
+            document.getElementById('export-users-btn')?.addEventListener('click', () => {
+                adminPanel.exportData('users');
+            });
+        });
+        
+        // Export functionality
+        AdminPanel.prototype.exportData = function(type) {
+            let data, filename;
+            
+            switch(type) {
+                case 'products':
+                    data = this.products || [];
+                    filename = 'urunler.csv';
+                    break;
+                case 'orders':
+                    data = this.orders || [];
+                    filename = 'siparisler.csv';
+                    break;
+                case 'users':
+                    data = this.users || [];
+                    filename = 'kullanicilar.csv';
+                    break;
+                default:
+                    return;
+            }
+            
+            if (data.length === 0) {
+                this.showNotification('Dışa aktarılacak veri bulunamadı!', 'error');
+                return;
+            }
+            
+            // CSV formatına dönüştür
+            const headers = Object.keys(data[0]);
+            const csvContent = [
+                headers.join(','),
+                ...data.map(row => headers.map(header => `"${row[header] || ''}"`).join(','))
+            ].join('\n');
+            
+            // Dosyayı indir
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            
+            if (link.download !== undefined) {
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', filename);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                this.showNotification(`${filename} başarıyla indirildi!`, 'success');
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taze Çiftlik - Süt Ürünleri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #0ea5e9;
+            border-bottom-color: #0ea5e9;
+        }
+        .card-hover-effect {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        /* Modal Styles */
+        #recipe-modal-content h3 {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 600; /* font-semibold */
+            margin-bottom: 0.5rem; /* mb-2 */
+        }
+        #recipe-modal-content ul {
+            list-style-type: disc;
+            margin-left: 1.25rem; /* ml-5 */
+            margin-bottom: 1rem; /* mb-4 */
+        }
+         #recipe-modal-content ol {
+            list-style-type: decimal;
+            margin-left: 1.25rem; /* ml-5 */
+            margin-bottom: 1rem; /* mb-4 */
+        }
+        #recipe-modal-content li {
+            margin-bottom: 0.5rem; /* mb-2 */
+        }
+        .out-of-stock {
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">
+                🥛 Taze <span class="text-sky-500">Çiftlik</span>
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#products" id="nav-products" class="nav-link pb-1 border-b-2 border-transparent text-lg font-medium">Ürünlerimiz</a>
+                <a href="#contact" id="nav-contact" class="nav-link pb-1 border-b-2 border-transparent text-lg font-medium">İletişim</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button id="open-settings" class="hidden sm:inline-flex p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100" title="Ayarlar">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51H21a2 2 0 1 1 0 4h-.09c-.64.25-1.14.85-1.51 1Z"/></svg>
+                </button>
+                <!-- User Auth Buttons -->
+                <div data-login-required class="">
+                    <a href="/login.html" class="inline-flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-medium rounded-lg transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clip-rule="evenodd"></path></svg>
+                        Giriş Yap
+                    </a>
+                </div>
+                <div data-logout-required class="hidden flex items-center gap-2">
+                    <span class="text-sm text-gray-600">Hoş geldin, <span data-user-name class="font-medium"></span></span>
+                    <div class="relative group">
+                        <button class="p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-10 hidden group-hover:block">
+                            <div class="py-1">
+                                <a href="/admin.html" data-admin-only class="hidden block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    Admin Panel
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    Profilim
+                                </a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    Siparişlerim
+                                </a>
+                                <hr class="my-1">
+                                <button onclick="auth.logout()" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                                    Çıkış Yap
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="open-cart" class="relative p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100" title="Sepet">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 22a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+                    <span id="cart-count" class="absolute -top-1 -right-1 text-xs bg-sky-500 text-white rounded-full px-1.5 py-0.5 hidden">0</span>
+                </button>
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#products" class="block py-2 text-lg font-medium text-gray-700 hover:text-sky-500">Ürünlerimiz</a>
+            <a href="#contact" class="block py-2 text-lg font-medium text-gray-700 hover:text-sky-500">İletişim</a>
+            <div class="py-2">
+                <a href="/login.html" class="inline-flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-medium rounded-lg transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clip-rule="evenodd"></path></svg>
+                    Giriş Yap
+                </a>
+            </div>
+            <button id="open-settings-mobile" class="block w-full text-left py-2 text-lg font-medium text-gray-700 hover:text-sky-500">Ayarlar</button>
+            <button id="open-cart-mobile" class="block w-full text-left py-2 text-lg font-medium text-gray-700 hover:text-sky-500">Sepet</button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <!-- Products Section -->
+        <section id="products-page">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900">Doğal ve Taze Ürünlerimiz</h1>
+                <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">Çiftliğimizden sofranıza, en lezzetli ve sağlıklı süt ürünleri. ✨ Şimdi yapay zeka destekli tarif önerileriyle!</p>
+            </div>
+
+            <!-- Announcement Board -->
+            <div class="bg-sky-100 border-l-4 border-sky-500 text-sky-800 p-4 rounded-md shadow-sm mb-12" role="alert">
+                <div class="flex">
+                    <div class="py-1"><svg class="fill-current h-6 w-6 text-sky-500 mr-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M2.93 17.07A10 10 0 1 1 17.07 2.93 10 10 0 0 1 2.93 17.07zm12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32zM9 11V9h2v6H9v-4zm0-6h2v2H9V5z"/></svg></div>
+                    <div>
+                        <p class="font-bold">Duyuru Panosu</p>
+                        <p class="text-sm">Bu hafta sonuna özel tüm peynir alışverişlerinizde %15 indirim fırsatını kaçırmayın!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Toolbar -->
+            <div class="bg-white rounded-xl shadow-sm p-4 mb-6 flex flex-col md:flex-row gap-4 md:items-center md:justify-between">
+                <div class="flex-1 flex gap-3">
+                    <div class="relative flex-1">
+                        <input id="search-input" type="text" placeholder="Ürün ara..." class="w-full pl-10 pr-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400" />
+                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </div>
+                    <label class="inline-flex items-center gap-2 text-sm text-gray-700 select-none">
+                        <input id="instock-checkbox" type="checkbox" class="w-4 h-4 text-sky-500 border-gray-300 rounded"> Sadece stoktakiler
+                    </label>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="sort-select" class="text-sm text-gray-600">Sırala:</label>
+                    <select id="sort-select" class="border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-400">
+                        <option value="name-asc">Ada göre (A-Z)</option>
+                        <option value="name-desc">Ada göre (Z-A)</option>
+                        <option value="price-asc">Fiyata göre (Artan)</option>
+                        <option value="price-desc">Fiyata göre (Azalan)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Product cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-page" class="hidden">
+             <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900">Bize Ulaşın</h1>
+                <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">Sipariş, soru ve önerileriniz için bizimle iletişime geçebilirsiniz.</p>
+            </div>
+            <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+                <form id="contact-form">
+                    <div class="mb-6">
+                        <label for="name" class="block text-gray-700 text-sm font-bold mb-2">Adınız Soyadınız</label>
+                        <input type="text" id="name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" placeholder="Adınız ve Soyadınız" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="email" class="block text-gray-700 text-sm font-bold mb-2">E-posta Adresiniz</label>
+                        <input type="email" id="email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" placeholder="ornek@email.com" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-gray-700 text-sm font-bold mb-2">Mesajınız</label>
+                        <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-300">
+                            Mesajı Gönder
+                        </button>
+                    </div>
+                </form>
+                <div id="form-success-message" class="hidden mt-6 p-4 bg-green-100 text-green-800 border border-green-300 rounded-lg text-center">
+                    Mesajınız başarıyla gönderildi! En kısa sürede size geri döneceğiz.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 border-t">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-600">
+            <p>&copy; 2025 Taze Çiftlik. Tüm hakları saklıdır.</p>
+            <p class="mt-2">Lezzeti ve doğallığı bir araya getirdik.</p>
+        </div>
+    </footer>
+
+    <!-- Recipe Modal -->
+    <div id="recipe-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h2 id="recipe-modal-title" class="text-2xl font-bold text-gray-800">Tarif Yükleniyor...</h2>
+                <button id="close-modal-button" class="text-gray-500 hover:text-gray-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="recipe-modal-content" class="p-6 overflow-y-auto">
+                <div id="modal-loader" class="flex justify-center items-center h-48">
+                    <svg class="animate-spin h-10 w-10 text-sky-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg">
+            <div class="p-4 border-b flex justify-between items-center">
+                <h2 class="text-2xl font-bold text-gray-800">Ayarlar</h2>
+                <button id="close-settings" class="text-gray-500 hover:text-gray-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1" for="gemini-api-key">Gemini API Anahtarı</label>
+                    <input id="gemini-api-key" type="password" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400" placeholder="AI tarifleri için API anahtarınızı girin" />
+                    <p class="mt-2 text-xs text-gray-500">Anahtar tarayıcınızda yerel olarak saklanır. Boş bırakırsanız basit yerel tarif önerisi kullanılır.</p>
+                </div>
+                <div class="flex items-center justify-end gap-2">
+                    <button id="save-settings" class="bg-sky-500 hover:bg-sky-600 text-white font-semibold px-4 py-2 rounded-lg">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="hidden fixed inset-0 z-50">
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/50"></div>
+        <aside class="absolute right-0 top-0 h-full w-full sm:w-[420px] bg-white shadow-2xl flex flex-col">
+            <div class="p-4 border-b flex items-center justify-between">
+                <h2 class="text-xl font-bold text-gray-800">Sepet</h2>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-800">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4">
+                <!-- items go here -->
+            </div>
+            <div class="border-t p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-600">Ara Toplam</span>
+                    <span id="cart-subtotal" class="font-semibold">0 TL</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-600">Kargo</span>
+                    <span class="text-gray-500 text-sm">Kasada hesaplanır</span>
+                </div>
+                <button id="checkout-btn" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2.5 rounded-lg">Satın Al</button>
+            </div>
+        </aside>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // --- DATA ---
+        const products = [
+             { name: 'Ezine Beyaz Peynir', description: 'Tam yağlı, klasik Türk kahvaltılarının vazgeçilmezi.', price: '250 TL', unit: 'kg', image: 'https://placehold.co/400x300/e0f2fe/1e293b?text=Beyaz+Peynir', inStock: true },
+             { name: 'Taze Kaşar Peyniri', description: 'Tostların ve sandviçlerin aranan lezzeti, taze sütten üretilmiştir.', price: '280 TL', unit: 'kg', image: 'https://placehold.co/400x300/fef9c3/1e293b?text=Kaşar+Peyniri', inStock: true },
+             { name: 'Günlük Çiftlik Sütü', description: 'Pastörize edilmiş, %100 doğal ve taze günlük süt.', price: '45 TL', unit: 'Litre', image: 'https://placehold.co/400x300/f0f9ff/1e293b?text=Süt', inStock: false },
+             { name: 'Ev Yapımı Yoğurt', description: 'Geleneksel yöntemlerle mayalanmış, katkısız ev yoğurdu.', price: '120 TL', unit: '2 kg', image: 'https://placehold.co/400x300/f1f5f9/1e293b?text=Yoğurt', inStock: true },
+             { name: 'Köy Tereyağı', description: 'Yayıkta dövülmüş, mis kokulu, yemeklerinize lezzet katacak tereyağı.', price: '350 TL', unit: 'kg', image: 'https://placehold.co/400x300/fef08a/1e293b?text=Tereyağı', inStock: true },
+             { name: 'Lor Peyniri', description: 'Börekler ve salatalar için ideal, hafif ve lezzetli lor peyniri.', price: '90 TL', unit: 'kg', image: 'https://placehold.co/400x300/e2e8f0/1e293b?text=Lor+Peyniri', inStock: false },
+             { name: 'Krem Peynir', description: 'Kahvaltılık gevreklerin ve simitlerin üzerine sürmek için harika.', price: '75 TL', unit: '500g', image: 'https://placehold.co/400x300/e7e5e4/1e293b?text=Krem+Peynir', inStock: true },
+             { name: 'Organik Kefir', description: 'Sindirim sisteminizi destekleyen, probiyotik zengini içecek.', price: '60 TL', unit: 'Litre', image: 'https://placehold.co/400x300/dbeafe/1e293b?text=Kefir', inStock: true }
+        ];
+
+        // --- LOCAL RECIPE DATABASE ---
+        const localRecipes = {
+            'Ezine Beyaz Peynir': {
+                title: 'Beyaz Peynirli Börek',
+                ingredients: [
+                    '300g Ezine Beyaz Peynir',
+                    '4 adet yufka',
+                    '3 adet yumurta',
+                    '1 su bardağı süt',
+                    '1/2 su bardağı zeytinyağı',
+                    'Maydanoz',
+                    'Dereotu'
+                ],
+                instructions: [
+                    'Beyaz peyniri ufalayın ve yumurta ile karıştırın',
+                    'Maydanoz ve dereotunu ince kıyın, karışıma ekleyin',
+                    'Yufkaları tepsiye dizin, aralarına harçtan koyun',
+                    'Süt ve zeytinyağını karıştırıp üzerine dökün',
+                    '180°C fırında 35-40 dakika pişirin'
+                ]
+            },
+            'Taze Kaşar Peyniri': {
+                title: 'Kaşarlı Tost',
+                ingredients: [
+                    '8 dilim tost ekmeği',
+                    '200g Taze Kaşar Peyniri',
+                    '2 yemek kaşığı tereyağı',
+                    'Domates (isteğe bağlı)',
+                    'Turşu (servis için)'
+                ],
+                instructions: [
+                    'Kaşar peynirini ince dilimler halinde kesin',
+                    'Ekmek dilimlerinin arasına kaşarı yerleştirin',
+                    'Tost makinesinde veya tavada tereyağı ile kızartın',
+                    'Her iki tarafı da altın sarısı olana kadar pişirin',
+                    'Turşu ile servis yapın'
+                ]
+            },
+            'Günlük Çiftlik Sütü': {
+                title: 'Ev Yapımı Sütlaç',
+                ingredients: [
+                    '1 litre Günlük Çiftlik Sütü',
+                    '1/2 su bardağı pirinç',
+                    '1/2 su bardağı şeker',
+                    '1 yemek kaşığı nişasta',
+                    'Tarçın (üzerine)'
+                ],
+                instructions: [
+                    'Pirinci haşlayın ve süzün',
+                    'Sütü kaynatın, haşlanmış pirinci ekleyin',
+                    'Şekeri ve nişastayı ekleyip karıştırın',
+                    '15-20 dakika kısık ateşte pişirin',
+                    'Kaplara alın, soğutun ve tarçın serpin'
+                ]
+            },
+            'Ev Yapımı Yoğurt': {
+                title: 'Cacık',
+                ingredients: [
+                    '500g Ev Yapımı Yoğurt',
+                    '2 adet salatalık',
+                    '3 diş sarımsak',
+                    '1 yemek kaşığı zeytinyağı',
+                    'Tuz',
+                    'Nane'
+                ],
+                instructions: [
+                    'Salatalıkları soyun ve küçük küpler halinde doğrayın',
+                    'Sarımsakları ezin',
+                    'Yoğurdu çırpın, salatalık ve sarımsağı ekleyin',
+                    'Tuz ve zeytinyağı ile tatlandırın',
+                    'Üzerine nane serperek servis yapın'
+                ]
+            },
+            'Köy Tereyağı': {
+                title: 'Tereyağlı Pilav',
+                ingredients: [
+                    '2 su bardağı pirinç',
+                    '3 su bardağı tavuk suyu',
+                    '3 yemek kaşığı Köy Tereyağı',
+                    'Tuz',
+                    'Şehriye (isteğe bağlı)'
+                ],
+                instructions: [
+                    'Pirinci yıkayın ve süzün',
+                    'Tencerede tereyağını eritin',
+                    'Pirinci ekleyip 2-3 dakika kavurun',
+                    'Sıcak tavuk suyunu ekleyin, tuz atın',
+                    'Kısık ateşte 15 dakika pişirin, demlendirin'
+                ]
+            },
+            'Lor Peyniri': {
+                title: 'Lorlu Su Böreği',
+                ingredients: [
+                    '500g Lor Peyniri',
+                    '1 paket hazır börek yufkası',
+                    '4 adet yumurta',
+                    '1 su bardağı süt',
+                    'Maydanoz',
+                    'Zeytinyağı'
+                ],
+                instructions: [
+                    'Lor peynirini ezin, maydanoz ekleyin',
+                    'Yufkaları tepsiye dizin, aralarına lor karışımı koyun',
+                    'Yumurta, süt ve zeytinyağını karıştırın',
+                    'Karışımı böreğin üzerine dökün',
+                    '180°C fırında 45 dakika pişirin'
+                ]
+            },
+            'Krem Peynir': {
+                title: 'Krem Peynirli Cheesecake',
+                ingredients: [
+                    '400g Krem Peynir',
+                    '200g bisküvi',
+                    '100g tereyağı',
+                    '3 adet yumurta',
+                    '1/2 su bardağı şeker',
+                    'Vanilin'
+                ],
+                instructions: [
+                    'Bisküvileri ufalayın, eritilmiş tereyağı ile karıştırın',
+                    'Kalıbın tabanına yerleştirin, buzdolabında bekletin',
+                    'Krem peynir, yumurta, şeker ve vanilini karıştırın',
+                    'Bisküvi tabanının üzerine dökün',
+                    '150°C fırında 50 dakika pişirin'
+                ]
+            },
+            'Organik Kefir': {
+                title: 'Kefirli Smoothie',
+                ingredients: [
+                    '1 su bardağı Organik Kefir',
+                    '1 adet muz',
+                    '1 yemek kaşığı bal',
+                    '1 avuç çilek',
+                    'Buz küpleri'
+                ],
+                instructions: [
+                    'Muz ve çilekleri küçük parçalara bölün',
+                    'Tüm malzemeleri blenderda karıştırın',
+                    '1-2 dakika çırpın',
+                    'Buz küpleri ile servis yapın',
+                    'İsteğe göre tarçın ekleyebilirsiniz'
+                ]
+            }
+        };
+
+        // --- RENDER PRODUCTS ---
+        const productList = document.getElementById('product-list');
+
+        // --- GEMINI API RECIPE GENERATION ---
+        const recipeModal = document.getElementById('recipe-modal');
+        const recipeModalTitle = document.getElementById('recipe-modal-title');
+        const recipeModalContent = document.getElementById('recipe-modal-content');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const modalLoader = document.getElementById('modal-loader');
+
+        function showLocalRecipe(productName) {
+            const recipe = localRecipes[productName];
+            if (!recipe) {
+                return `<div class="text-center py-8">
+                    <p class="text-gray-500">Bu ürün için yerel tarif bulunamadı.</p>
+                    <p class="text-sm text-gray-400 mt-2">AI tarif önerisi için Ayarlar'dan Gemini API anahtarınızı ekleyin.</p>
+                </div>`;
+            }
+
+            const ingredientsList = recipe.ingredients.map(ingredient => `<li>${ingredient}</li>`).join('');
+            const instructionsList = recipe.instructions.map((instruction, index) => `<li>${instruction}</li>`).join('');
+
+            return `
+                <div class="space-y-6">
+                    <h3 class="text-xl font-semibold text-gray-800">${recipe.title}</h3>
+                    
+                    <div>
+                        <h4 class="text-lg font-medium text-gray-700 mb-3">🛒 Malzemeler:</h4>
+                        <ul class="space-y-1 text-gray-600">
+                            ${ingredientsList}
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-medium text-gray-700 mb-3">👩‍🍳 Yapılışı:</h4>
+                        <ol class="space-y-2 text-gray-600">
+                            ${instructionsList}
+                        </ol>
+                    </div>
+                    
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                        <p class="text-sm text-amber-800">💡 <strong>İpucu:</strong> Bu tarif çiftliğimizin geleneksel yöntemleriyle hazırlanmıştır. Afiyet olsun!</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function handleRecipeGeneration(event) {
+            const productName = event.target.dataset.productName;
+            recipeModal.classList.remove('hidden');
+            modalLoader.classList.remove('hidden');
+            recipeModalTitle.textContent = `${productName} için Tarif Aranıyor...`;
+            recipeModalContent.innerHTML = '';
+            recipeModalContent.appendChild(modalLoader);
+
+            // Check for saved API key
+            const apiKey = localStorage.getItem('gemini-api-key');
+            
+            if (!apiKey || apiKey.trim() === '') {
+                // Use local recipe
+                setTimeout(() => {
+                    recipeModalTitle.textContent = `${productName} için Tarif Önerisi`;
+                    recipeModalContent.innerHTML = showLocalRecipe(productName);
+                    modalLoader.classList.add('hidden');
+                }, 500); // Small delay for better UX
+                return;
+            }
+
+            // Use AI API
+            const prompt = `Lütfen '${productName}' kullanarak yapılabilecek, Türk mutfağına uygun, basit ve lezzetli bir yemek tarifi oluştur. Tarif, bir başlık, malzeme listesi ve adım adım talimatlar içermelidir. Cevabı doğrudan HTML formatında ver. Başlık için <h3>, malzemeler için <ul> ve talimatlar için <ol> etiketlerini kullan.`;
+
+            try {
+                let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = { contents: chatHistory };
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.status} ${response.statusText}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.candidates && result.candidates[0]?.content?.parts?.[0]) {
+                    const recipeHtml = result.candidates[0].content.parts[0].text;
+                    recipeModalTitle.textContent = `${productName} için AI Tarif Önerisi`;
+                    recipeModalContent.innerHTML = `
+                        <div class="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg">
+                            <p class="text-sm text-green-700">🤖 Bu tarif yapay zeka tarafından oluşturulmuştur.</p>
+                        </div>
+                        ${recipeHtml}
+                    `;
+                } else {
+                    throw new Error("Geçersiz API yanıtı.");
+                }
+
+            } catch (error) {
+                console.error("Gemini API call failed:", error);
+                // Fallback to local recipe
+                recipeModalTitle.textContent = `${productName} için Tarif Önerisi (Yerel)`;
+                recipeModalContent.innerHTML = `
+                    <div class="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <p class="text-sm text-yellow-700">⚠️ AI tarif servisi şu anda kullanılamıyor. Yerel tarif gösteriliyor.</p>
+                        <p class="text-xs text-yellow-600 mt-1">Hata: ${error.message}</p>
+                    </div>
+                    ${showLocalRecipe(productName)}
+                `;
+            } finally {
+                modalLoader.classList.add('hidden');
+            }
+        }
+        
+        closeModalButton.addEventListener('click', () => recipeModal.classList.add('hidden'));
+        recipeModal.addEventListener('click', (event) => {
+            if (event.target === recipeModal) recipeModal.classList.add('hidden');
+        });
+
+        // --- PAGE NAVIGATION ---
+        const pages = { products: document.getElementById('products-page'), contact: document.getElementById('contact-page') };
+        const navLinks = { products: document.getElementById('nav-products'), contact: document.getElementById('nav-contact') };
+        const mobileNavLinks = document.querySelectorAll('#mobile-menu a');
+
+        function showPage(pageName) {
+            Object.values(pages).forEach(page => page.classList.add('hidden'));
+            if (pages[pageName]) pages[pageName].classList.remove('hidden');
+            Object.values(navLinks).forEach(link => link.classList.remove('active', 'text-sky-500'));
+            if (navLinks[pageName]) navLinks[pageName].classList.add('active', 'text-sky-500');
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+        
+        navLinks.products.addEventListener('click', (e) => { e.preventDefault(); showPage('products'); });
+        navLinks.contact.addEventListener('click', (e) => { e.preventDefault(); showPage('contact'); });
+        
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = e.target.getAttribute('href').substring(1);
+                showPage(page);
+            });
+        });
+
+        // --- MOBILE MENU TOGGLE ---
+        document.getElementById('mobile-menu-button').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // --- CONTACT FORM ---
+        const contactForm = document.getElementById('contact-form');
+        const successMessage = document.getElementById('form-success-message');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            successMessage.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => { successMessage.classList.add('hidden'); }, 5000);
+        });
+
+        // --- CART SYSTEM ---
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (parseFloat(item.price.replace(' TL', '')) * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            cartCount.classList.toggle('hidden', totalItems === 0);
+            
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Sepetiniz boş</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    cartItems.innerHTML += `
+                        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                            <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-sm">${item.name}</h4>
+                                <p class="text-xs text-gray-500">${item.price}/${item.unit}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateCartQuantity(${index}, -1)" class="w-6 h-6 rounded bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm">-</button>
+                                <span class="text-sm font-medium w-8 text-center">${item.quantity}</span>
+                                <button onclick="updateCartQuantity(${index}, 1)" class="w-6 h-6 rounded bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-sm">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 ml-2">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                            </button>
+                        </div>
+                    `;
+                });
+            }
+            
+            cartSubtotal.textContent = `${totalPrice.toFixed(0)} TL`;
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function addToCart(product) {
+            const existingItem = cart.find(item => item.name === product.name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: product.name,
+                    price: product.price,
+                    unit: product.unit,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+        }
+
+        function updateCartQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartDisplay();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        // --- CART DRAWER ---
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const openCartBtn = document.getElementById('open-cart');
+        const openCartMobile = document.getElementById('open-cart-mobile');
+        const closeCartBtn = document.getElementById('close-cart');
+        const checkoutBtn = document.getElementById('checkout-btn');
+
+        function openCart() {
+            cartDrawer.classList.remove('hidden');
+            updateCartDisplay();
+        }
+
+        function closeCart() {
+            cartDrawer.classList.add('hidden');
+        }
+
+        openCartBtn.addEventListener('click', openCart);
+        openCartMobile.addEventListener('click', () => {
+            openCart();
+            document.getElementById('mobile-menu').classList.add('hidden');
+        });
+        closeCartBtn.addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Sepetiniz boş!');
+                return;
+            }
+            alert('Ödeme sistemi entegrasyonu için iletişime geçiniz!');
+        });
+
+        // --- SEARCH AND FILTER ---
+        const searchInput = document.getElementById('search-input');
+        const instockCheckbox = document.getElementById('instock-checkbox');
+        let filteredProducts = [...products];
+
+        function filterProducts() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const showOnlyInStock = instockCheckbox.checked;
+            
+            filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                    product.description.toLowerCase().includes(searchTerm);
+                const matchesStock = !showOnlyInStock || product.inStock;
+                
+                return matchesSearch && matchesStock;
+            });
+            
+            renderFilteredProducts();
+        }
+
+        searchInput.addEventListener('input', filterProducts);
+        instockCheckbox.addEventListener('change', filterProducts);
+
+        // --- SORTING ---
+        const sortSelect = document.getElementById('sort-select');
+
+        function sortProducts() {
+            const sortBy = sortSelect.value;
+            
+            filteredProducts.sort((a, b) => {
+                switch (sortBy) {
+                    case 'name-asc':
+                        return a.name.localeCompare(b.name, 'tr');
+                    case 'name-desc':
+                        return b.name.localeCompare(a.name, 'tr');
+                    case 'price-asc':
+                        return parseFloat(a.price.replace(' TL', '')) - parseFloat(b.price.replace(' TL', ''));
+                    case 'price-desc':
+                        return parseFloat(b.price.replace(' TL', '')) - parseFloat(a.price.replace(' TL', ''));
+                    default:
+                        return 0;
+                }
+            });
+            
+            renderFilteredProducts();
+        }
+
+        sortSelect.addEventListener('change', sortProducts);
+
+        function renderFilteredProducts() {
+            productList.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                productList.innerHTML = '<div class="col-span-full text-center py-12"><p class="text-gray-500 text-lg">Aradığınız kriterlere uygun ürün bulunamadı.</p></div>';
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const isOutOfStock = !product.inStock;
+                const stockBadge = isOutOfStock 
+                    ? `<span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-red-600 bg-red-200">Tükendi</span>`
+                    : `<span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-green-600 bg-green-200">Stokta Var</span>`;
+
+                const card = `
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover-effect flex flex-col ${isOutOfStock ? 'out-of-stock' : ''}">
+                        <div class="relative">
+                            <img class="w-full h-48 object-cover" src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='https://placehold.co/400x300/fecaca/991b1b?text=Resim+Yok';">
+                            ${isOutOfStock ? '<div class="absolute inset-0 bg-black bg-opacity-25"></div>' : ''}
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-bold text-xl text-gray-900 pr-2">${product.name}</h3>
+                                ${stockBadge}
+                            </div>
+                            <p class="text-gray-600 text-base mb-4 flex-grow">${product.description}</p>
+                            <div class="flex justify-between items-center mt-4">
+                                <p class="text-2xl font-bold text-sky-500">${product.price}</p>
+                                <span class="text-gray-500 font-medium">/${product.unit}</span>
+                            </div>
+                            <div class="mt-4 space-y-2">
+                                <button 
+                                    class="add-to-cart-btn w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-300 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed" 
+                                    data-product-name="${product.name}"
+                                    ${isOutOfStock ? 'disabled' : ''}>
+                                    🛒 Sepete Ekle
+                                </button>
+                                <button 
+                                    class="generate-recipe-btn w-full bg-amber-400 hover:bg-amber-500 text-amber-900 font-bold py-2 px-4 rounded-lg transition-colors duration-300 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed" 
+                                    data-product-name="${product.name}"
+                                    ${isOutOfStock ? 'disabled' : ''}>
+                                    ✨ Tarif Öner
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productList.innerHTML += card;
+            });
+            
+            // Event listeners for buttons
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productName = e.target.dataset.productName;
+                    const product = products.find(p => p.name === productName);
+                    if (product) {
+                        addToCart(product);
+                        // Visual feedback
+                        const originalText = e.target.textContent;
+                        e.target.textContent = '✓ Eklendi!';
+                        e.target.classList.add('bg-green-500');
+                        setTimeout(() => {
+                            e.target.textContent = originalText;
+                            e.target.classList.remove('bg-green-500');
+                        }, 1000);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.generate-recipe-btn').forEach(button => {
+                button.addEventListener('click', handleRecipeGeneration);
+            });
+        }
+
+        // --- SETTINGS MODAL ---
+        const settingsModal = document.getElementById('settings-modal');
+        const openSettingsBtn = document.getElementById('open-settings');
+        const openSettingsMobile = document.getElementById('open-settings-mobile');
+        const closeSettingsBtn = document.getElementById('close-settings');
+        const saveSettingsBtn = document.getElementById('save-settings');
+        const geminiApiKeyInput = document.getElementById('gemini-api-key');
+
+        function openSettings() {
+            // Load saved API key
+            const savedApiKey = localStorage.getItem('gemini-api-key') || '';
+            geminiApiKeyInput.value = savedApiKey;
+            settingsModal.classList.remove('hidden');
+        }
+
+        function closeSettings() {
+            settingsModal.classList.add('hidden');
+        }
+
+        function saveSettings() {
+            const apiKey = geminiApiKeyInput.value.trim();
+            localStorage.setItem('gemini-api-key', apiKey);
+            
+            // Show success message
+            const originalText = saveSettingsBtn.textContent;
+            saveSettingsBtn.textContent = '✓ Kaydedildi!';
+            saveSettingsBtn.classList.add('bg-green-500');
+            setTimeout(() => {
+                saveSettingsBtn.textContent = originalText;
+                saveSettingsBtn.classList.remove('bg-green-500');
+                closeSettings();
+            }, 1500);
+        }
+
+        openSettingsBtn.addEventListener('click', openSettings);
+        openSettingsMobile.addEventListener('click', () => {
+            openSettings();
+            document.getElementById('mobile-menu').classList.add('hidden');
+        });
+        closeSettingsBtn.addEventListener('click', closeSettings);
+        saveSettingsBtn.addEventListener('click', saveSettings);
+
+        // Close settings when clicking outside
+        settingsModal.addEventListener('click', (e) => {
+            if (e.target === settingsModal) closeSettings();
+        });
+
+        // --- INITIAL LOAD ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Admin kullanıcısı ise otomatik olarak admin paneline yönlendir
+            if (auth.isLoggedIn() && auth.isAdmin()) {
+                // 2 saniye bekle, sonra yönlendir (kullanıcı deneyimi için)
+                setTimeout(() => {
+                    window.location.href = '/admin.html';
+                }, 2000);
+                
+                // Kullanıcıya bilgi ver
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg bg-blue-500 text-white';
+                notification.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 animate-spin" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>Admin paneline yönlendiriliyorsunuz...</span>
+                    </div>
+                `;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+            
+            filteredProducts = [...products];
+            renderFilteredProducts();
+            showPage('products');
+            updateCartDisplay();
+        });
+    </script>
+
+</body>
+</html>
